@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# このスクリプトがある UnitTest2_mvc フォルダへ移動
+cd "$(dirname "$0")"
+
 # Git 初期化
 git init
 
@@ -14,12 +17,13 @@ obj/
 *.suo
 *.cache
 *.log
+TestResults/
 EOF
 fi
 
 # ステージングとコミット
 git add .
-git commit -m "Initial commit for solB"
+git commit -m "Initial commit for UnitTest2_mvc solution"
 
 # GitHub リポジトリ URL を直接指定
 repoUrl="https://github.com/ryugoin76/UnitTest2_mvc.git"
@@ -29,4 +33,4 @@ git remote add origin "$repoUrl"
 git branch -M main
 git push -u origin main
 
-echo "solB pushed to GitHub successfully."
+echo "UnitTest2_mvc solution pushed to GitHub."
