@@ -1,0 +1,40 @@
+﻿@model UnitTest2_mvc.Models.InputViewModel
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<p>@ViewBag.message</p>
+
+@using (Html.BeginForm("Index", "Home", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div>
+        @Html.LabelFor(m => m.Name)
+        @Html.TextBoxFor(m => m.Name)
+        @Html.ValidationMessageFor(m => m.Name)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Phone)
+        @Html.TextBoxFor(m => m.Phone)
+        @Html.ValidationMessageFor(m => m.Phone)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.EMail)
+        @Html.TextBoxFor(m => m.EMail)
+        @Html.ValidationMessageFor(m => m.EMail)
+    </div>
+
+    <button type="submit">送信</button>
+}
